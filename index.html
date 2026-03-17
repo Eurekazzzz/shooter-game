@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tactical Ops</title>
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://unpkg.com/three@0.160.0/build/three.module.js"
+  }
+}
+</script>
+</head>
+<body>
+  <div id="game-container">
+    <canvas id="game-canvas"></canvas>
+
+    <!-- HUD -->
+    <div id="hud" class="hidden">
+      <div id="crosshair">
+        <span class="ch ch-t"></span>
+        <span class="ch ch-b"></span>
+        <span class="ch ch-l"></span>
+        <span class="ch ch-r"></span>
+        <span id="hit-marker" class="hidden">
+          <span class="hm hm-1"></span><span class="hm hm-2"></span>
+          <span class="hm hm-3"></span><span class="hm hm-4"></span>
+        </span>
+      </div>
+      <div id="hp-section">
+        <span id="hp-icon">+</span>
+        <div id="hp-bar-bg"><div id="hp-bar"></div></div>
+        <span id="hp-text">100</span>
+      </div>
+      <div id="ammo-section">
+        <span id="ammo-current">30</span>
+        <span id="ammo-sep">/</span>
+        <span id="ammo-reserve">90</span>
+      </div>
+      <div id="score-section">KILLS: <span id="kill-count">0</span></div>
+      <div id="kill-feed"></div>
+      <div id="reload-hint" class="hidden">换弹中...</div>
+    </div>
+
+    <div id="damage-overlay"></div>
+
+    <!-- Start Screen -->
+    <div id="start-screen">
+      <h1>TACTICAL OPS</h1>
+      <p class="subtitle">HTML5 3D FPS</p>
+      <p class="start-hint">点击屏幕开始游戏</p>
+      <div class="controls">
+        <span>WASD 移动</span><span>鼠标 瞄准</span><span>左键 射击</span>
+        <span>R 换弹</span><span>Shift 冲刺</span><span>Space 跳跃</span>
+      </div>
+    </div>
+
+    <!-- Game Over -->
+    <div id="game-over" class="hidden">
+      <h2>GAME OVER</h2>
+      <p>击杀: <span id="final-kills">0</span></p>
+      <p class="start-hint">点击屏幕重新开始</p>
+    </div>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
